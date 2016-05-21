@@ -41,8 +41,8 @@ Define custom roles for device control:
 
 | ROLE | Description |
 |------|-------------|
-|`USER` | user can onboard a device |
-|`OWNER` | user can control a device |
+|`ADMIN` | user can onboard a device |
+|`PATIENT` | user can control a device |
 |`VIEWER`| user can only read device status |
 
 ### <a name="invite-users"></a>Invite Users
