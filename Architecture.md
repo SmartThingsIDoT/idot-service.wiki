@@ -64,7 +64,22 @@ This is the backend service for interacting with devices on SmartThings IoT Plat
 **Request Schema**:
 ```
 {
-  TBD
+  "title": "Device Registration Request Schema",
+  "type": "object",
+  "properties": {
+    "auth_code": {
+      "type": "string",
+      "description": "auth code for device token request"
+    },
+    "client_id": {
+      "type": "string",
+      "description": "client ID for device app"
+    },
+    "client_secret": {
+      "type": "string",
+      "description": "client secret for device app"
+    }
+  }
 }
 ```
 
@@ -79,7 +94,14 @@ This is the backend service for interacting with devices on SmartThings IoT Plat
 **Response Schema**:
 ```
 {
-  TBD
+    "title": "Resource Creation Response Schema",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "string",
+            "description" : "UUID of the resource created"
+        }
+    }
 }
 ```
 
@@ -149,20 +171,35 @@ This is the backend service for interacting with devices on SmartThings IoT Plat
 * authentication requires a valid IDP token
 * user should have role `USER` for the project
 
-**Request Schema**:
-```
-{
-  TBD
-}
-```
-
 **Operation Flow**:
 TBD
 
 **Response Schema**:
 ```
 {
-  TBD
+  "title": "Accessible Devices Response Schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "device_id": {
+        "type": "string",
+        "description": "UUID assigned to device"
+      },
+      "device_type": {
+        "type": "string",
+        "description": "type of device"
+      },
+      "device_name": {
+        "type": "string",
+        "description": "name of device"
+      },
+      "device_location": {
+        "type": "string",
+        "description": "location of the device"
+      }
+    }
+  }
 }
 ```
 
