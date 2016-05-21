@@ -33,7 +33,7 @@ There will be separate access token for actual "app" (e.g. SmartApp) that will n
 * project ID : `e2ecd93f-aada-4009-8be1-4fa072c97749`
 
 ### Project Applications
-* [SmartThings IDoT Service](#idot-service) backend app ID : `7204ae71-c0aa-446a-ae12-460afba58bf4`
+* [SmartThings IDoT Service](#idot-service) backend app ID : `b36d560e-8149-42fa-bb41-0d24e1964bb6`
 * [SmartThings IDoT Client](#idot-client) client app ID : `7204ae71-c0aa-446a-ae12-460afba58bf4`
 
 ### Custom Roles
