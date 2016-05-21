@@ -82,6 +82,10 @@ This is the backend service for interacting with devices on SmartThings IoT Plat
     "client_secret": {
       "type": "string",
       "description": "client secret for device app"
+      },
+      "redirect_uri" : {
+        "type": "string",
+        "description": "redirect URI of the client"        
     }
   }
 }
