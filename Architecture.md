@@ -29,9 +29,12 @@ There will be separate access token for actual "app" (e.g. SmartApp) that will n
 ![IDoT](https://github.com/Integratingfactor/architecture/blob/master/business/img/SmartThings_IDoT.jpg)
 
 ## <a name="idp-project"></a>SmartThings IDP Project
+### Project Registration
+* project ID : `e2ecd93f-aada-4009-8be1-4fa072c97749`
+
 ### Project Applications
-* register [SmartThings IDoT Service](#idot-service) backend app
-* register [SmartThings IDoT Client](#idot-client) client app
+* [SmartThings IDoT Service](#idot-service) backend app ID : `7204ae71-c0aa-446a-ae12-460afba58bf4`
+* [SmartThings IDoT Client](#idot-client) client app ID : `7204ae71-c0aa-446a-ae12-460afba58bf4`
 
 ### Custom Roles
 Define custom roles for device control:
