@@ -41,15 +41,16 @@ Define custom roles for device control:
 
 | ROLE | Description |
 |------|-------------|
-|`ADMIN` | user can onboard a device |
-|`PATIENT` | user can control a device |
+|`OPERATION` | user can onboard, control and view a device |
+|`PATIENT` | user can control and view a device |
 |`VIEWER`| user can only read device status |
 
 ### <a name="invite-users"></a>Invite Users
 For the purpose of hackathon, we'll rely on explicit user invitation with fixed roles for demo. In real-world implementation, the owner of a device will "[share](#op-share-device)" the device with friend's identity and specify actions allowed on that "share".
 
-* invite a user with custom role `OWNER` and `VIEWER` ~~in addition to regular role `USER`~~
-* invite another user with custom role `VIEWER` ~~in addition to regular role `USER`~~
+* invite a user with custom role `OPERATION` who can onboard devices
+* invite 2 users with custom role `PATIENT` who can control devices
+* invite another user with custom role `VIEWER` who can only view status of devices
 
 ## <a name="web-service"></a>SmartApp Web Service
 TBD
@@ -62,7 +63,7 @@ This is the backend service for interacting with devices on SmartThings IoT Plat
 
 **RBAC**:
 * authentication requires a valid IDP token
-* user should have role `USER` for the project
+* user should have role `OPERATION` for the project
 
 **Request Schema**:
 ```
@@ -113,7 +114,7 @@ This is the backend service for interacting with devices on SmartThings IoT Plat
 
 **RBAC**:
 * authentication requires a valid IDP token
-* user should have role `OWNER` for the device
+* user should have role `OPERATION` for the device
 
 **Request Schema**:
 ```
@@ -129,25 +130,35 @@ This is the backend service for interacting with devices on SmartThings IoT Plat
  * account ID of shared user
  * operations list _(all operations for owner)_
 
-**Response Schema**:
-```
-{
-  TBD
-}
-```
+**Response Schema**: N/A
 
 ### <a name="api-control-device"></a>API: Control a SmartThings IoT Device
 **PUT `/api/v1/devices/{device_id}/commands`** : API to send a command to a device
 
 **RBAC**:
 * authentication requires a valid IDP token
-* user should have role `USER` for the project
+* user should have role `OPERATION` or `PATIENT` for the project
 * user should have appropriate role for operation type (e.g. `OWNER` for `on`/`off` and `VIEWER` for `read`)
 
 **Request Schema**:
 ```
 {
-  TBD
+  "title": "Device Commands Request Schema",
+    "type": "object",
+    "properties": {
+      "cmd_name": {
+        "type": "string",
+        "description": "name of command"
+      },
+      "cmd_type": {
+        "type": "string",
+        "description": "type of command, can be BOOLEAN | NUMBER | RANGE"
+      },
+      "cmd_value": {
+        "type": "string",
+        "description": "value for command"
+      }
+    }
 }
 ```
 
@@ -160,12 +171,7 @@ This is the backend service for interacting with devices on SmartThings IoT Plat
  * device access token
  * device endpoint API
 
-**Response Schema**:
-```
-{
-  TBD
-}
-```
+**Response Schema**: N/A
 
 ### <a name="api-find-devices"></a>API: Find all devices accessible to user
 **GET `/api/v1/devices`** : API to read list of devices accessible to user
@@ -173,6 +179,8 @@ This is the backend service for interacting with devices on SmartThings IoT Plat
 **RBAC**:
 * authentication requires a valid IDP token
 * user should have role `USER` for the project
+
+**Request Schema**: N/A
 
 **Operation Flow**:
 TBD
@@ -213,12 +221,7 @@ TBD
 * authentication requires a valid IDP token
 * user should have role `USER` for the project
 
-**Request Schema**:
-```
-{
-  TBD
-}
-```
+**Request Schema**: N/A
 
 **Operation Flow**:
 TBD
@@ -226,7 +229,29 @@ TBD
 **Response Schema**:
 ```
 {
-  TBD
+  "title": "Device Details Response Schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "cmd_name": {
+        "type": "string",
+        "description": "name of command"
+      },
+      "cmd_type": {
+        "type": "string",
+        "description": "type of command, can be BOOLEAN | NUMBER | RANGE"
+      },
+      "min_range": {
+        "type": "number",
+        "description": "minimum value for input"
+      },
+      "max_range": {
+        "type": "number",
+        "description": "minimum value for input"
+      }
+    }
+  }
 }
 ```
 
