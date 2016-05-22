@@ -59,37 +59,15 @@ TBD
 This is the backend service for interacting with devices on SmartThings IoT Platform...
 
 ### <a name="api-onboard-device"></a>API: Onboard SmartThings IoT Device
-**POST `/api/v1/devices`** : API to onboard a new device on behalf of a user
+**GET `/onboard?redirect={app_url}`** : API to onboard a new device on behalf of a user
+
+> `app_url` parameter is required, this should be the url of frontend client
 
 **RBAC**:
 * authentication requires a valid IDP token
 * user should have role `OPERATION` for the project
 
-**Request Schema**:
-```
-{
-  "title": "Device Registration Request Schema",
-  "type": "object",
-  "properties": {
-    "auth_code": {
-      "type": "string",
-      "description": "auth code for device token request"
-    },
-    "client_id": {
-      "type": "string",
-      "description": "client ID for device app"
-    },
-    "client_secret": {
-      "type": "string",
-      "description": "client secret for device app"
-      },
-      "redirect_uri" : {
-        "type": "string",
-        "description": "redirect URI of the client"        
-    }
-  }
-}
-```
+**Request Schema**: N/A
 
 **Operation Flow**:
 * will generate and issue a device ID
@@ -98,20 +76,6 @@ This is the backend service for interacting with devices on SmartThings IoT Plat
  * device ID
  * account ID of the owner
  * operations list _(all operations for owner)_
-
-**Response Schema**:
-```
-{
-    "title": "Resource Creation Response Schema",
-    "type": "object",
-    "properties": {
-        "id": {
-            "type": "string",
-            "description" : "UUID of the resource created"
-        }
-    }
-}
-```
 
 ### <a name="api-share-device"></a>API: Share a SmartThings IoT Device
 **PUT `/api/v1/devices/{device_id}/share`** : API to share a device with another user
