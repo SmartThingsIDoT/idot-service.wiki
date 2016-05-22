@@ -155,30 +155,35 @@ This is the backend service for interacting with devices on SmartThings IoT Plat
 **Response Schema**:
 ```
 {
-  "title": "Device Status Response Schema",
-  "type": "array",
-  "items": {
+  "title": "Device Commands Request Schema",
     "type": "object",
     "properties": {
-      "prop_name": {
+      "cmd_name": {
         "type": "string",
-        "description": "name of property"
+        "description": "name of command"
       },
-      "prop_type": {
+      "cmd_type": {
         "type": "string",
-        "description": "type of property, can be BOOLEAN | NUMBER | RANGE"
+        "description": "type of command, can be BOOLEAN | NUMBER | RANGE"
       },
-      "prop_value": {
+      "cmd_value": {
         "type": "string",
-        "description": "value of the property"
+        "description": "value for command"
+      },
+      "min_range": {
+        "type": "number",
+        "description": "minimum value for input"
+      },
+      "max_range": {
+        "type": "number",
+        "description": "minimum value for input"
       }
     }
-  }
 }
 ```
 
 ### <a name="api-control-device"></a>API: Control a SmartThings IoT Device
-**PUT `/api/v1/devices/{device_id}/commands`** : API to send a command to a device
+**PUT `/api/v1/devices/{device_id}/status`** : API to send a command to a device
 
 **RBAC**:
 * authentication requires a valid IDP token
@@ -202,6 +207,14 @@ This is the backend service for interacting with devices on SmartThings IoT Plat
       "cmd_value": {
         "type": "string",
         "description": "value for command"
+      },
+      "min_range": {
+        "type": "number",
+        "description": "minimum value for input"
+      },
+      "max_range": {
+        "type": "number",
+        "description": "minimum value for input"
       }
     }
 }
@@ -253,47 +266,6 @@ TBD
       "device_location": {
         "type": "string",
         "description": "location of the device"
-      }
-    }
-  }
-}
-```
-
-### <a name="api-read-device"></a>API: Find a device access details to user
-**GET `/api/v1/devices/{device_id}`** : API to read details of devices access to user
-
-**RBAC**:
-* authentication requires a valid IDP token
-* user should have role `USER` for the project
-
-**Request Schema**: N/A
-
-**Operation Flow**:
-TBD
-
-**Response Schema**:
-```
-{
-  "title": "Device Details Response Schema",
-  "type": "array",
-  "items": {
-    "type": "object",
-    "properties": {
-      "cmd_name": {
-        "type": "string",
-        "description": "name of command"
-      },
-      "cmd_type": {
-        "type": "string",
-        "description": "type of command, can be BOOLEAN | NUMBER | RANGE"
-      },
-      "min_range": {
-        "type": "number",
-        "description": "minimum value for input"
-      },
-      "max_range": {
-        "type": "number",
-        "description": "minimum value for input"
       }
     }
   }
