@@ -136,6 +136,47 @@ This is the backend service for interacting with devices on SmartThings IoT Plat
 
 **Response Schema**: N/A
 
+### <a name="api-status-device"></a>API: Get Status of IoT Device
+**GET `/api/v1/devices/{device_id}/status`** : API to get status of a device
+
+**RBAC**:
+* authentication requires a valid IDP token
+* user should have role `VIEWER` for the device
+
+**Request Schema**: N/A
+
+**Operation Flow**:
+* will lookup account ID for provided identity
+* will maintain device access details:
+ * device ID
+ * account ID of shared user
+ * operations list _(all operations for owner)_
+
+**Response Schema**:
+```
+{
+  "title": "Device Status Response Schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "prop_name": {
+        "type": "string",
+        "description": "name of property"
+      },
+      "prop_type": {
+        "type": "string",
+        "description": "type of property, can be BOOLEAN | NUMBER | RANGE"
+      },
+      "prop_value": {
+        "type": "string",
+        "description": "value of the property"
+      }
+    }
+  }
+}
+```
+
 ### <a name="api-control-device"></a>API: Control a SmartThings IoT Device
 **PUT `/api/v1/devices/{device_id}/commands`** : API to send a command to a device
 
